@@ -13,6 +13,8 @@ markup:
   goldmark:
     renderer:
       unsafe: true
+  highlight:
+    style: github-dark
 
 enableRobotsTXT: true
 

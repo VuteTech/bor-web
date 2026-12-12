@@ -71,5 +71,8 @@
 {{ partial "footer.html" . }}
 
 <script>var BOR_RELEASES={{ readFile "data/releases.json" | safeJS }};</script>
-<script src="{{ "js/download.js" | relURL }}" defer></script>
+{{- /* Served from assets with a content hash in the file name, so a changed
+     script is never taken from a browser's cache. */ -}}
+{{- $js := resources.Get "js/download.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}

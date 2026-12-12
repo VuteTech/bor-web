@@ -6,4 +6,5 @@
 <script>window.Modernizr = window.Modernizr || { touch: ('ontouchstart' in window) || navigator.maxTouchPoints > 0 };</script>
 <script src="{{ "js/fresh.js" | relURL }}"></script>
 <script src="{{ "js/jquery.panelslider.min.js" | relURL }}"></script>
-<script src="{{ "js/github-star.js" | relURL }}" defer></script>
+{{- $star := resources.Get "js/github-star.js" | minify | fingerprint }}
+<script src="{{ $star.RelPermalink }}" integrity="{{ $star.Data.Integrity }}" defer></script>

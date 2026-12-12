@@ -655,3 +655,25 @@ Event banner above the homepage navbar (partials/event-banner.html)
         }
     }
 }
+
+// Download page: one colour per package format. Each is dark enough for
+// small text on white (contrast of at least 4.5:1) and fills on hover.
+@mixin package-button($color) {
+    color: $color;
+    border-color: $color;
+    background: transparent;
+
+    &:hover,
+    &:focus {
+        color: #fff;
+        border-color: $color;
+        background: $color;
+    }
+}
+
+.button.is-outlined {
+    &.is-pkg-deb { @include package-button(#1f6fb5); }
+    &.is-pkg-rpm { @include package-button(#c22d4b); }
+    &.is-pkg-apk { @include package-button(#1b7a4b); }
+    &.is-pkg-arch { @include package-button(#8a5a00); }
+}

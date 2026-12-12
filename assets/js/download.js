@@ -7,10 +7,10 @@
   const ARCH_ORDER = ['x86_64', 'aarch64', 'ppc64le'];
 
   const FORMAT_META = {
-    deb:  { label: 'Debian / Ubuntu',      ext: '.deb',         color: 'is-info' },
-    rpm:  { label: 'RHEL / Fedora / SUSE', ext: '.rpm',         color: 'is-danger' },
-    apk:  { label: 'Alpine Linux',         ext: '.apk',         color: 'is-success' },
-    arch: { label: 'Arch Linux',           ext: '.pkg.tar.zst', color: 'is-warning' },
+    deb:  { label: 'Debian / Ubuntu',      ext: '.deb',         color: 'is-pkg-deb' },
+    rpm:  { label: 'RHEL / Fedora / SUSE', ext: '.rpm',         color: 'is-pkg-rpm' },
+    apk:  { label: 'Alpine Linux',         ext: '.apk',         color: 'is-pkg-apk' },
+    arch: { label: 'Arch Linux',           ext: '.pkg.tar.zst', color: 'is-pkg-arch' },
   };
   const FORMAT_ORDER = ['deb', 'rpm', 'apk', 'arch'];
 
