@@ -227,6 +227,12 @@ params:
           - text: YouTube
             link: https://www.youtube.com/@getbor
             icon: youtube-play
+          - text: LinkedIn
+            link: https://www.linkedin.com/company/getbor/
+            icon: linkedin-square
+          - text: Facebook
+            link: https://www.facebook.com/profile.php?id=61596173921827
+            icon: facebook-official
           - text: Blog
             link: /blog/
             icon: rss

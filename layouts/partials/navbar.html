@@ -81,7 +81,7 @@
           {{- end }}
           {{- if $githubFollow }}
           <div class="navbar-item">
-            <iframe src="https://ghbtns.com/github-btn.html?user=VuteTech&repo=bor&type=star&count=true&size=large" frameborder="0" scrolling="0" width="170" height="30" title="GitHub Star"></iframe>
+            {{ partial "github-star.html" . }}
           </div>
           {{- end }}
         </div>
