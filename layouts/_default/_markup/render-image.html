@@ -18,7 +18,7 @@
   {{- end -}}
   {{- $native := $img.Resize (printf "%dx webp q82" $img.Width) -}}
   {{- $set = $set | append (printf "%s %dw" $native.RelPermalink $img.Width) -}}
-<img src="{{ ($img | fingerprint "md5").RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 1024px) 960px, 100vw" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy">
+<img src="{{ ($img | fingerprint "md5").RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 1408px) 1344px, (min-width: 1216px) 1152px, (min-width: 1024px) 960px, 100vw" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy">
 {{- else if $img -}}
 <img src="{{ ($img | fingerprint "md5").RelPermalink }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy">
 {{- else -}}
