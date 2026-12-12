@@ -25,6 +25,10 @@ step. Each file is `fill="currentColor"` and is inlined by
 | `Apparmor.svg` | Font Awesome Free 5 `fingerprint` | CC BY 4.0 |
 | `Updates.svg` | Font Awesome Free 5 `sync-alt` | CC BY 4.0 |
 | `DiskEncryption.svg` | Font Awesome Free 5 `lock` | CC BY 4.0 |
+| `CryptoPolicy.svg` | Font Awesome Free 5 `certificate` | CC BY 4.0 |
+| `SshServer.svg` | Font Awesome Free 5 `terminal` | CC BY 4.0 |
+| `Portals.svg` | Font Awesome Free 5 `door-open` | CC BY 4.0 |
+| `Network.svg` | PatternFly icon `network`, via `@patternfly/react-icons` | MIT (licence of the `@patternfly/react-icons` package) |
 
 Font Awesome Free icons are CC BY 4.0 (https://fontawesome.com/license/free);
 the attribution line rendered under the grid satisfies the licence. The

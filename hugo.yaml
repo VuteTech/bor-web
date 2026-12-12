@@ -135,6 +135,10 @@ params:
           - icon: Dconf
             label: Dconf
             tagline: Mandatory GSettings keys for GNOME and other dconf desktops
+          - icon: Portals
+            label: Desktop portals
+            technicalName: xdg-desktop-portal
+            tagline: What sandboxed applications may ask the desktop for
       - title: System & security
         types:
           - icon: Polkit
@@ -148,6 +152,18 @@ params:
             label: Services & timers
             technicalName: systemd
             tagline: Service state, timer schedules and scheduled tasks
+          - icon: CryptoPolicy
+            label: System crypto policy
+            technicalName: crypto-policies
+            tagline: The system-wide cryptography profile
+          - icon: Network
+            label: Network
+            technicalName: NetworkManager
+            tagline: Wi-Fi, wired, VPN, WireGuard and MACsec profiles, device certificates and NetworkManager settings
+          - icon: SshServer
+            label: SSH server
+            technicalName: sshd
+            tagline: Logins, access, certificates and algorithms of the OpenSSH server
           - icon: Selinux
             label: SELinux
             tagline: Enforcement mode, booleans, exceptions and modules
@@ -171,7 +187,7 @@ params:
             label: Disk encryption
             technicalName: LUKS
             tagline: TPM2, Tang and escrowed recovery keys for LUKS2 volumes
-    credit: "Product marks are trademarks of their respective owners. Icons: Simple Icons (CC0) and Font Awesome Free (CC BY 4.0)."
+    credit: "Product marks are trademarks of their respective owners. Icons: Simple Icons (CC0), Font Awesome Free (CC BY 4.0) and PatternFly (MIT)."
   footer:
     logo: logo-white.svg
     bulmalogo: false
