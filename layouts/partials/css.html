@@ -10,7 +10,6 @@
 {{- $sass         := "style.sass" }}
 {{- $cssTarget    := "css/style.css" }}
 {{- $cssOpts      := cond ($inServerMode) (dict "targetPath" $cssTarget "enableSourceMap" true) (dict "targetPath" $cssTarget "outputStyle" "compressed") }}
-<link rel="icon" type="image/png" href="{{ "images/favicon.png" | relURL }}" />
 <link rel="preload" href="{{ "fonts/open-sans/open-sans-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- if $inServerMode }}
 {{- $css := resources.Get $sass | toCSS $cssOpts }}

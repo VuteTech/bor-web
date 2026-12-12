@@ -6,5 +6,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta http-equiv="x-ua-compatible" content="ie=edge">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+{{- /* A filled disc that is readable on any tab colour: green with a white
+     mark on light browser themes, the inverse on dark ones. The SVG switches
+     by itself; the PNG pair serves browsers that do not take SVG icons. The
+     query string changes with the artwork, because browsers keep favicons
+     for a long time. */ -}}
+{{- $v := substr (readFile "static/favicon.svg" | md5) 0 8 }}
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-light.png?v={{ $v }}" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-dark.png?v={{ $v }}" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v={{ $v }}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{ $v }}">
 {{ with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="Bor blog" href="{{ .Permalink }}">{{ end }}{{ end }}
