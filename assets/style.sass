@@ -1,0 +1,40 @@
+// Overrides the theme's style.sass. Dart Sass 2.0 removed the global color
+// functions that Bulma 0.9.4 and the theme still call, so they are defined here
+// before the imports. Works with Dart Sass 1.x and 2.x.
+@use "sass:color"
+
+@function red($color)
+  @return color.channel($color, "red", $space: rgb)
+
+@function green($color)
+  @return color.channel($color, "green", $space: rgb)
+
+@function blue($color)
+  @return color.channel($color, "blue", $space: rgb)
+
+@function lightness($color)
+  @return color.channel($color, "lightness", $space: hsl)
+
+@function adjust-hue($color, $degrees)
+  @return color.adjust($color, $hue: $degrees, $space: hsl)
+
+// Like the removed originals, these keep the channel within 0-100%.
+@function shift-channel($color, $channel, $amount)
+  $value: color.channel($color, $channel, $space: hsl) + $amount
+  $args: ($channel: max(0%, min(100%, $value)), "space": hsl)
+  @return color.change($color, $args...)
+
+@function lighten($color, $amount)
+  @return shift-channel($color, "lightness", $amount)
+
+@function darken($color, $amount)
+  @return shift-channel($color, "lightness", -$amount)
+
+@function saturate($color, $amount)
+  @return shift-channel($color, "saturation", $amount)
+
+@function desaturate($color, $amount)
+  @return shift-channel($color, "saturation", -$amount)
+
+@import "bulma/bulma"
+@import "fresh/core"

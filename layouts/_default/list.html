@@ -30,7 +30,7 @@
           <div class="card">
             <div class="card-content">
               <h3 class="title is-4">{{ .Title }}</h3>
-              {{ with .Params.date }}
+              {{ with .Date }}
               <p class="subtitle is-6 is-muted">{{ . | time.Format "January 2, 2006" }}</p>
               {{ end }}
               <p>{{ .Plain | htmlUnescape | truncate 200 }}</p>

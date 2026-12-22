@@ -10,6 +10,8 @@
 {{- $sass         := "style.sass" }}
 {{- $cssTarget    := "css/style.css" }}
 {{- $cssOpts      := cond ($inServerMode) (dict "targetPath" $cssTarget "enableSourceMap" true) (dict "targetPath" $cssTarget "outputStyle" "compressed") }}
+{{- /* Bulma 0.9.4 triggers these; Dart Sass 3.0 turns them into errors. */ -}}
+{{- $cssOpts       = merge $cssOpts (dict "silenceDeprecations" (slice "import" "global-builtin" "if-function")) }}
 <link rel="preload" href="{{ "fonts/open-sans/open-sans-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- if $inServerMode }}
 {{- $css := resources.Get $sass | toCSS $cssOpts }}
