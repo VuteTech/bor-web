@@ -21,6 +21,6 @@
      builds and only on the real host, so previews are not counted. */}}
 {{- if hugo.IsProduction }}
 {{- with site.Params.analytics }}
-<script defer src="{{ .script }}" data-website-id="{{ .websiteId }}" data-domains="{{ .domains }}" data-do-not-track="true"></script>
+<script defer src="{{ .script }}" data-website-id="{{ .websiteId }}" data-domains="{{ .domains }}"></script>
 {{- end }}
 {{- end }}
