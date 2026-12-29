@@ -17,3 +17,10 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v={{ $v }}">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{ $v }}">
 {{ with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="Bor blog" href="{{ .Permalink }}">{{ end }}{{ end }}
+{{- /* Page views, counted by Umami without cookies. Only in production
+     builds and only on the real host, so previews are not counted. */}}
+{{- if hugo.IsProduction }}
+{{- with site.Params.analytics }}
+<script defer src="{{ .script }}" data-website-id="{{ .websiteId }}" data-domains="{{ .domains }}" data-do-not-track="true"></script>
+{{- end }}
+{{- end }}

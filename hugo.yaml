@@ -20,6 +20,11 @@ enableRobotsTXT: true
 
 params:
   openGraph: true
+  # Umami page-view counter (no cookies). Remove the block to switch it off.
+  analytics:
+    script: https://analytics.vute.tech/script.js
+    websiteId: 96ab5c5a-6511-4c9c-a00f-a0f1b01ee41a
+    domains: getbor.dev
   description: Enterprise Linux Desktop Policy Management System
   images:
     - /images/bor-start.png
